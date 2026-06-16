@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero -->
+<div class="text-center py-12">
+    <h2 class="text-4xl font-bold text-blue-700 mb-4">Sistema de Gestión de Leads</h2>
+    <p class="text-gray-600 text-lg mb-8">Registra y da seguimiento a tus clientes potenciales de forma fácil y rápida.</p>
+</div>
+
+<!-- Formulario -->
+<div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+    <h3 class="text-2xl font-bold text-gray-700 mb-6 text-center">📋 Registrar Nuevo Lead</h3>
+
+    <form action="/registrar" method="POST" class="space-y-5">
+
+        <div>
+            <label class="block text-gray-600 font-medium mb-1">Nombre Completo</label>
+            <input type="text" name="nombre_completo" required
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Ej: Juan Pérez García">
+        </div>
+
+        <div>
+            <label class="block text-gray-600 font-medium mb-1">Correo Electrónico</label>
+            <input type="email" name="correo_electronico" required
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Ej: juan@empresa.com">
+        </div>
+
+        <div>
+            <label class="block text-gray-600 font-medium mb-1">Teléfono</label>
+            <input type="text" name="telefono" required
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Ej: +51 999 888 777">
+        </div>
+
+        <div>
+            <label class="block text-gray-600 font-medium mb-1">Interés / Servicio Solicitado</label>
+            <select name="interes_servicio" required
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">-- Selecciona un servicio --</option>
+                <option value="Desarrollo Web">Desarrollo Web</option>
+                <option value="Aplicación Móvil">Aplicación Móvil</option>
+                <option value="Consultoría TI">Consultoría TI</option>
+                <option value="Marketing Digital">Marketing Digital</option>
+                <option value="Soporte Técnico">Soporte Técnico</option>
+            </select>
+        </div>
+
+        <button type="submit"
+            class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-lg transition duration-200">
+            ✅ Registrar Lead
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}
